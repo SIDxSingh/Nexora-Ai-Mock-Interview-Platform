@@ -31,16 +31,10 @@ Nexora is a full-stack AI application that simulates live technical job intervie
 | Build Tool | Vite 8 |
 | Language | TypeScript 6 |
 | Styling | Tailwind CSS 4 |
-| UI Components | shadcn/ui + Radix UI |
-| State Management | Zustand 5 |
 | Routing | React Router DOM 7 |
-| Forms & Validation | React Hook Form + Zod |
-| Animations | Framer Motion 12 |
-| Code Editor | Monaco Editor |
+| Forms & Validation | React Hook Form |
 | HTTP Client | Axios |
 | Real-Time | Socket.IO Client |
-| Icons | Lucide React |
-| Font | Geist (via Fontsource) |
 
 ### Backend (`/backend`)
 
@@ -54,16 +48,7 @@ Nexora is a full-stack AI application that simulates live technical job intervie
 | AI Engine | Google Gemini 3.5 Flash (`@google/generative-ai`) |
 | Text-to-Speech | ElevenLabs API (Flash v2.5 model) |
 | Auth | JWT + bcryptjs |
-| Validation | Zod |
-| Security | Helmet + CORS |
 | Dev Server | Nodemon |
-
-### Workspace
-
-| Tool | Purpose |
-|------|---------|
-| npm Workspaces | Monorepo managing `client` + `backend` |
-| Concurrently | Runs frontend & backend dev servers in parallel |
 
 ---
 
@@ -74,7 +59,7 @@ nexora/
 ├── client/                     # React Frontend (Vite + TypeScript)
 │   ├── src/
 │   │   ├── components/
-│   │   │   ├── ui/             # shadcn/ui base components (Button, etc.)
+│   │   │   ├── ui/            
 │   │   │   ├── auth-flow.tsx         # Login & Register forms
 │   │   │   ├── interview-dashboard.tsx # Main dashboard with video + telemetry
 │   │   │   ├── video-stage.tsx       # Webcam feed + recording controls
@@ -84,13 +69,13 @@ nexora/
 │   │   ├── services/
 │   │   │   └── api.ts          # Axios client + auth API calls
 │   │   ├── store/
-│   │   │   └── authStore.ts    # Zustand auth state (persisted to localStorage)
+│   │   │   └── authStore.ts   
 │   │   ├── App.tsx             # Router setup (/ → Auth, /interview → Dashboard)
 │   │   ├── main.tsx            # React entry point
-│   │   └── index.css           # Tailwind base + custom styles
-│   ├── @/                      # shadcn/ui path alias (components + utils)
+│   │   └── index.css     
+│   ├── @/                   
 │   ├── vite.config.ts          # Vite config + Code Executor plugin
-│   ├── components.json         # shadcn/ui configuration
+│   ├── components.json     
 │   └── package.json
 │
 ├── backend/                    # Node.js Backend (Express + WebSocket)
@@ -177,57 +162,11 @@ nexora/
 - Google Gemini API key
 - ElevenLabs API key (optional — falls back gracefully without it)
 
-### 1. Clone & Install
-
-```bash
-git clone https://github.com/SIDxSingh/Nexora.git
-cd Nexora
-npm install
-```
-
-### 2. Configure Environment
-
-Create `backend/.env`:
-
-```env
-DATABASE_URL="postgresql://user:password@localhost:5432/nexora"
-JWT_SECRET="your-secret-key"
-GEMINI_API_KEY="your-gemini-api-key"
-ELEVENLABS_API_KEY="your-elevenlabs-api-key"        # Optional
-ELEVENLABS_VOICE_ID="your-preferred-voice-id"       # Optional — defaults to Rachel
-PORT=5001
-```
-
-### 3. Setup Database
-
-```bash
-cd backend
-npx drizzle-kit push
-```
-
-### 4. Run
-
-```bash
-# From the root directory — starts both frontend + backend
-npm run dev
-```
-
+Additional Details 
 - **Frontend:** `http://localhost:5173`
 - **Backend API:** `http://localhost:5001`
 - **WebSocket:** `ws://localhost:5001/ws/interview`
 - **Health Check:** `GET http://localhost:5001/api/health`
-
----
-
-## 📡 API Endpoints
-
-| Method | Endpoint | Description | Auth |
-|--------|----------|-------------|------|
-| `POST` | `/api/auth/register` | Create a new account | No |
-| `POST` | `/api/auth/login` | Login & get JWT token | No |
-| `GET` | `/api/interviews` | Fetch interview history | Yes |
-| `GET` | `/api/interviews/:id` | Get full transcript + feedback | Yes |
-| `GET` | `/api/health` | Server health check | No |
 
 ---
 
